@@ -52,8 +52,10 @@ export default function RegisterPage() {
                 className="input input-bordered"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
+                minLength={8}
                 required
               />
+              <div className="label"><span className="label-text-alt text-base-content/50">At least 8 characters</span></div>
             </label>
 
             {error && <p className="text-error text-sm">{error}</p>}
