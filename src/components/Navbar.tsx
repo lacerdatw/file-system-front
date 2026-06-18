@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { useAuth } from '../context/AuthContext'
 import { useUpload } from '../hooks/useFiles'
+import logo from '../assets/logo.png'
 
 interface Props {
   view: 'grid' | 'list'
@@ -19,7 +20,7 @@ export default function Navbar({ view, onViewChange }: Props) {
 
   return (
     <div className="sticky top-0 z-10 bg-white/70 backdrop-blur-xl border-b border-dashed border-base-200 px-6 h-14 flex items-center gap-4">
-      <span className="text-sm font-semibold tracking-tight text-base-content flex-1">FileSystem</span>
+      <img src={logo} alt="FileSystem" className="h-7 flex-1" style={{ objectFit: 'contain', objectPosition: 'left' }} />
 
       {/* view toggle */}
       <div className="join border border-dashed border-base-200 rounded-xl overflow-hidden">

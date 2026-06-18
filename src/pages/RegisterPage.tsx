@@ -3,6 +3,7 @@ import type { FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { register } from '../api/auth'
 import { useAuth } from '../context/AuthContext'
+import logo from '../assets/logo.png'
 
 export default function RegisterPage() {
   const { login: storeToken } = useAuth()
@@ -30,9 +31,9 @@ export default function RegisterPage() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-[#f8f8fb]">
       <div className="w-full max-w-sm">
-        <div className="text-center mb-8">
-          <h1 className="text-2xl font-semibold tracking-tight text-base-content">FileSystem</h1>
-          <p className="text-sm text-base-content/40 mt-1">Create your account</p>
+        <div className="flex flex-col items-center mb-8 gap-3">
+          <img src={logo} alt="FileSystem" className="h-10" />
+          <p className="text-sm text-base-content/40">Create your account</p>
         </div>
 
         <div className="bg-white/70 backdrop-blur-xl border border-dashed border-base-300 rounded-3xl p-8 shadow-sm">
