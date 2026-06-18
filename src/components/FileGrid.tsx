@@ -3,17 +3,22 @@ import FileCard from './FileCard'
 
 interface Props {
   files: FileItem[]
+  view: 'grid' | 'list'
   onFileClick: (file: FileItem) => void
   onDelete: (id: string) => void
 }
 
-export default function FileGrid({ files, onFileClick, onDelete }: Props) {
+export default function FileGrid({ files, view, onFileClick, onDelete }: Props) {
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 p-6">
+    <div className={view === 'grid'
+      ? 'grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-3 p-6'
+      : 'flex flex-col gap-2 p-6 max-w-3xl mx-auto'
+    }>
       {files.map((file) => (
         <FileCard
           key={file.id}
           file={file}
+          view={view}
           onClick={() => onFileClick(file)}
           onDelete={() => onDelete(file.id)}
         />

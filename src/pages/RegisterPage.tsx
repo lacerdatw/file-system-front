@@ -28,17 +28,20 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-base-200">
-      <div className="card bg-base-100 shadow-xl w-full max-w-sm">
-        <div className="card-body gap-4">
-          <h2 className="card-title text-2xl">Create account</h2>
+    <div className="min-h-screen flex items-center justify-center bg-[#f8f8fb]">
+      <div className="w-full max-w-sm">
+        <div className="text-center mb-8">
+          <h1 className="text-2xl font-semibold tracking-tight text-base-content">FileSystem</h1>
+          <p className="text-sm text-base-content/40 mt-1">Create your account</p>
+        </div>
 
-          <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+        <div className="bg-white/70 backdrop-blur-xl border border-dashed border-base-300 rounded-3xl p-8 shadow-sm">
+          <form onSubmit={handleSubmit} className="flex flex-col gap-5">
             <label className="form-control">
-              <div className="label"><span className="label-text">Email</span></div>
+              <div className="label pb-1"><span className="label-text text-xs font-medium text-base-content/60 uppercase tracking-wider">Email</span></div>
               <input
                 type="email"
-                className="input input-bordered"
+                className="input input-bordered bg-white/60 rounded-2xl border-base-200 text-sm"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
@@ -46,30 +49,30 @@ export default function RegisterPage() {
             </label>
 
             <label className="form-control">
-              <div className="label"><span className="label-text">Password</span></div>
+              <div className="label pb-1"><span className="label-text text-xs font-medium text-base-content/60 uppercase tracking-wider">Password</span></div>
               <input
                 type="password"
-                className="input input-bordered"
+                className="input input-bordered bg-white/60 rounded-2xl border-base-200 text-sm"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 minLength={8}
                 required
               />
-              <div className="label"><span className="label-text-alt text-base-content/50">At least 8 characters</span></div>
+              <div className="label pt-1"><span className="label-text-alt text-base-content/30">At least 8 characters</span></div>
             </label>
 
-            {error && <p className="text-error text-sm">{error}</p>}
+            {error && <p className="text-error text-xs text-center">{error}</p>}
 
-            <button type="submit" className="btn btn-primary" disabled={loading}>
-              {loading ? <span className="loading loading-spinner loading-sm" /> : 'Register'}
+            <button type="submit" className="btn btn-neutral rounded-2xl mt-1" disabled={loading}>
+              {loading ? <span className="loading loading-spinner loading-sm" /> : 'Create account'}
             </button>
           </form>
-
-          <p className="text-sm text-center">
-            Already have an account?{' '}
-            <Link to="/login" className="link link-primary">Sign in</Link>
-          </p>
         </div>
+
+        <p className="text-xs text-center text-base-content/40 mt-6">
+          Already have an account?{' '}
+          <Link to="/login" className="text-base-content/70 underline underline-offset-2 hover:text-base-content transition-colors">Sign in</Link>
+        </p>
       </div>
     </div>
   )
