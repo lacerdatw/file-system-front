@@ -1,4 +1,6 @@
+import { useEffect, useState } from 'react'
 import type { FileItem } from '../api/files'
+import { getDownloadUrl } from '../api/files'
 
 function mimeIcon(mimeType: string | null) {
   if (!mimeType) return '📄'
@@ -18,6 +20,16 @@ function formatSize(bytes: number | null) {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
 }
 
+function usePreviewUrl(file: FileItem) {
+  const [url, setUrl] = useState<string | null>(null)
+  const isImage = file.mime_type?.startsWith('image/')
+  useEffect(() => {
+    if (!isImage) return
+    getDownloadUrl(file.id).then(setUrl).catch(() => {})
+  }, [file.id, isImage])
+  return url
+}
+
 interface Props {
   file: FileItem
   view: 'grid' | 'list'
@@ -27,6 +39,7 @@ interface Props {
 
 export default function FileCard({ file, view, onClick, onDelete }: Props) {
   const isImage = file.mime_type?.startsWith('image/')
+  const previewUrl = usePreviewUrl(file)
 
   if (view === 'list') {
     return (
@@ -35,9 +48,9 @@ export default function FileCard({ file, view, onClick, onDelete }: Props) {
         onClick={onClick}
       >
         <div className="w-9 h-9 rounded-xl bg-base-100 border border-dashed border-base-200 flex items-center justify-center shrink-0 text-base overflow-hidden">
-          {isImage
-            ? <img src={`http://localhost:3005/files/${file.id}/preview`} alt="" className="w-full h-full object-cover" onError={(e) => { e.currentTarget.style.display = 'none' }} />
-            : mimeIcon(file.mime_type)}
+          {isImage && previewUrl
+            ? <img src={previewUrl} alt="" className="w-full h-full object-cover" />
+            : <span>{mimeIcon(file.mime_type)}</span>}
         </div>
         <div className="flex-1 min-w-0">
           <p className="text-sm font-medium text-base-content truncate">{file.filename}</p>
@@ -64,25 +77,13 @@ export default function FileCard({ file, view, onClick, onDelete }: Props) {
       className="group relative bg-white/60 backdrop-blur-sm border border-dashed border-base-200 rounded-2xl overflow-hidden cursor-pointer hover:bg-white/90 hover:border-base-300 hover:shadow-sm transition-all duration-200 aspect-square"
       onClick={onClick}
     >
-      {isImage ? (
-        <img
-          src={`http://localhost:3005/files/${file.id}/preview`}
-          alt={file.filename}
-          className="w-full h-full object-cover"
-          onError={(e) => {
-            e.currentTarget.style.display = 'none'
-            const fallback = e.currentTarget.nextElementSibling as HTMLElement | null
-            if (fallback) fallback.style.display = 'flex'
-          }}
-        />
-      ) : null}
-
-      <div
-        className={`${isImage ? 'hidden' : 'flex'} w-full h-full flex-col items-center justify-center`}
-        style={isImage ? { display: 'none' } : {}}
-      >
-        <span className="text-2xl">{mimeIcon(file.mime_type)}</span>
-      </div>
+      {isImage && previewUrl ? (
+        <img src={previewUrl} alt={file.filename} className="w-full h-full object-cover" />
+      ) : (
+        <div className="w-full h-full flex flex-col items-center justify-center">
+          <span className="text-2xl">{mimeIcon(file.mime_type)}</span>
+        </div>
+      )}
 
       <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/20 to-transparent p-2.5">
         <p className="text-white text-[10px] font-medium truncate drop-shadow">{file.filename}</p>
