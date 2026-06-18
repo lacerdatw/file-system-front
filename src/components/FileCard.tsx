@@ -1,4 +1,4 @@
-import { FileItem } from '../api/files'
+import type { FileItem } from '../api/files'
 
 function fileIcon(mimeType: string | null) {
   if (!mimeType) return '📄'

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { FileItem } from '../api/files'
+import type { FileItem } from '../api/files'
 import { useFileList, useDelete } from '../hooks/useFiles'
 import EmptyState from '../components/EmptyState'
 import FileGrid from '../components/FileGrid'

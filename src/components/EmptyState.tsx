@@ -1,4 +1,5 @@
-import { useRef, DragEvent } from 'react'
+import { useRef } from 'react'
+import type { DragEvent } from 'react'
 import { useUpload } from '../hooks/useFiles'
 
 export default function EmptyState() {

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { FileItem } from '../api/files'
+import type { FileItem } from '../api/files'
 import { getDownloadUrl } from '../api/files'
 
 interface Props {
